@@ -1,743 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clean Interiors Design  & Construction</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #1a1a1a;
-            --accent: #c9a962;
-            --light: #f5f5f5;
-            --white: #ffffff;
-            --gray: #666666;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--primary);
-            overflow-x: hidden;
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
-                        url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920') center/cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--white);
-        }
-
-        .hero-content h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 300;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards;
-        }
-
-        .hero-content p {
-            font-size: 1.25rem;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease 0.3s forwards;
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            background: transparent;
-        }
-
-        nav.scrolled {
-            background: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 1rem 5%;
-        }
-
-        nav.scrolled .logo,
-        nav.scrolled .nav-links a {
-            color: var(--primary);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--white);
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Sections */
-        section {
-            padding: 5rem 5%;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-header h2 {
-            font-size: 2rem;
-            font-weight: 300;
-            margin-bottom: 0.5rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.9rem;
-        }
-
-        .section-header h3 {
-            font-size: 2.5rem;
-            font-weight: 300;
-            color: var(--primary);
-        }
-
-        /* Services */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .service-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: center;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            color: var(--white);
-            font-size: 1.5rem;
-        }
-
-        .service-card h4 {
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .service-card p {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        /* Portfolio */
-        .portfolio {
-            background: var(--light);
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 8px;
-            aspect-ratio: 4/3;
-            cursor: pointer;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay span {
-            color: var(--white);
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* About */
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-content p {
-            font-size: 1.1rem;
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .feature {
-            text-align: center;
-        }
-
-        .feature h4 {
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .feature p {
-            font-size: 0.9rem;
-            color: var(--gray);
-        }
-
-        /* Contact */
-        .contact {
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        .contact .section-header h3 {
-            color: var(--white);
-        }
-
-        .contact-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .contact-info h4 {
-            color: var(--accent);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .contact-info p {
-            margin-bottom: 0.5rem;
-            color: #ccc;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            padding: 1rem;
-            border: 1px solid #444;
-            background: #2a2a2a;
-            color: var(--white);
-            border-radius: 4px;
-            font-family: inherit;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            background: var(--accent);
-            color: var(--white);
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn:hover {
-            background: #b8984f;
-        }
-
-        /* Testimonials */
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .testimonial {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            position: relative;
-        }
-
-        .testimonial::before {
-            content: '"';
-            font-size: 4rem;
-            color: var(--accent);
-            position: absolute;
-            top: -10px;
-            left: 20px;
-            opacity: 0.3;
-        }
-
-        .testimonial p {
-            font-style: italic;
-            color: var(--gray);
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        .testimonial-role {
-            font-size: 0.9rem;
-            color: var(--accent);
-        }
-
-        /* Footer */
-        footer {
-            background: #111;
-            color: #666;
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.9rem;
-        }
-
-        /* Mobile Menu */
-        .mobile-menu {
-            display: none;
-            flex-direction: column;
-            gap: 4px;
-            cursor: pointer;
-        }
-
-        .mobile-menu span {
-            width: 25px;
-            height: 2px;
-            background: var(--white);
-            transition: all 0.3s ease;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .mobile-menu {
-                display: flex;
-            }
-            
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gypsum Ceilings &amp; Painting in Nairobi, Kenya | Clean Interiors and Decorations</title>
+<meta name="description" content="Gypsum ceiling installation, painting, office renovation and interior decoration for homes and businesses in Nairobi and across Kenya. Get an instant estimate.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clean Interiors and Decorations">
+<meta property="og:description" content="Gypsum ceilings, painting and interior decoration in Kenya.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=70">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Clean Interiors and Decorations","telephone":"+254798468849","email":"yusufkamidi1@gmail.com","areaServed":"Kenya"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f3;--surface:#fff;--ink:#1d2329;--muted:#535c65;--line:#d9dad5;--accent:#755809;--gold:#d4af37;--night:#161c22}
+@media(prefers-color-scheme:dark){:root{--bg:#12171c;--surface:#1b2229;--ink:#eef0ee;--muted:#b4bcc3;--line:#343e47;--accent:#e2c05a;--night:#0c1014}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:70px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--night);color:#fff}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:68px}
+.logo{font-weight:700;font-size:1.3rem;text-decoration:none}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{text-decoration:none}
+nav a:hover{color:var(--gold)}
+#menuBtn{display:none;background:none;border:1px solid #fff6;border-radius:8px;color:#fff;font:inherit;padding:6px 14px}
+.hero{color:#fff;text-align:center;background:var(--night) linear-gradient(#10151ab8,#10151ab8),url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=70") center/cover;padding:clamp(16px,4vw,48px)}
+.tray{border:1px solid #fff3;padding:clamp(10px,2vw,22px)}
+.tray .tray{border-color:#ffd97a;box-shadow:0 0 40px #ffcf6066,inset 0 0 40px #ffcf6040;padding:clamp(48px,9vw,110px) 16px}
+h1{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.15;text-wrap:balance}
+.hero p{font-size:1.1rem;margin:20px auto 30px;max-width:36em}
+.btn{display:inline-block;background:var(--gold);color:#17140a;border:2px solid var(--gold);border-radius:8px;padding:12px 26px;font:600 1rem Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.alt{background:transparent;color:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+section{padding:72px 0}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.25;margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:8px}
+.lead{color:var(--muted);max-width:44em;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.point{border-top:3px solid var(--gold);padding-top:16px}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--line);margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:var(--surface)}
+td,th{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+th{color:var(--accent)}
+label{display:block;font-weight:500;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+output{display:block;font-size:1.5rem;font-weight:700;color:var(--accent);margin:16px 0}
+blockquote{margin:8px 0}
+.shot{display:grid;place-items:center;position:relative;aspect-ratio:4/3;overflow:hidden;border:1px dashed var(--line);border-radius:12px;color:var(--muted);margin-bottom:14px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;aspect-ratio:auto}
+.chatbtn{position:fixed;right:16px;bottom:80px;z-index:11}
+.chat{position:fixed;right:16px;bottom:140px;z-index:12;width:min(340px,100% - 32px)}
+.chat[hidden],.chatbtn[hidden]{display:none}
+#log{max-height:35vh;overflow:auto}
+#chatForm{display:flex;gap:8px;align-items:end}
+.ba{position:relative;max-width:860px;margin:auto;aspect-ratio:16/9;overflow:hidden;border-radius:12px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 50% 0 0)}
+.ba span{position:absolute;bottom:10px;left:10px;background:#000b;color:#fff;padding:2px 10px;border-radius:6px}
+.ba span:last-child{left:auto;right:10px}
+#baRange{max-width:860px;margin:8px auto 36px;padding:0}
+video{width:100%;aspect-ratio:4/3;border-radius:12px;background:#000;margin-bottom:14px}
+footer{background:var(--night);color:#fff;padding:48px 0;text-align:center}
+.wa{position:fixed;right:16px;bottom:16px;z-index:10;background:#25d366;color:#08240f;padding:12px 22px;border-radius:40px;font-weight:700;text-decoration:none}
+@media(max-width:820px){
+#menuBtn{display:block}
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;gap:0;padding:8px 20px 16px}
+nav ul.open{display:flex}
+nav li a{display:block;padding:11px 0}
+td:last-child{white-space:normal}
+}
+</style>
 </head>
 <body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="#home">Clean <span>Interiors</span></a>
+<button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav aria-label="Main"><ul id="menu">
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Ideas</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#booking">Book</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul></nav>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="tray"><div class="tray">
+<h1>Transform your space with professional finishing</h1>
+<p>Gypsum ceilings, painting and interior decoration for homes, offices, hotels and businesses in Kenya.</p>
+<div class="actions"><a class="btn" href="#booking">Book a site visit</a><a class="btn alt" href="#calculator">Estimate my ceiling</a></div>
+</div></div>
+</section>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <a href="#" class="logo">Clean Interiors</a>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="mobile-menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
+<section id="about"><div class="wrap">
+<h2>About Clean Interiors and Decorations</h2>
+<p class="lead">We are a professional interior finishing company in Kenya specialising in modern gypsum ceiling installation, painting, renovations and complete interior transformations for residential and commercial clients.</p>
+<div class="grid">
+<div class="point"><h3>Quality work</h3><p>Professional finishing standards.</p></div>
+<div class="point"><h3>Fair pricing</h3><p>Clear and transparent quotations.</p></div>
+<div class="point"><h3>Reliable service</h3><p>Projects delivered professionally.</p></div>
+</div>
+</div></section>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Clean Interiors Design & Construction</h1>
-            <p>Professional Design & Construction Services</p>
-            <p style="font-size: 1rem; margin-top: 2rem; opacity: 0.9;">Transform Your Space with Experts of Interior Design</p>
-            <p style="font-size: 0.9rem; max-width: 500px; margin: 1rem auto;">Professional residential & commercial interior solutions with quality finishes. From painting to complete renovations, we bring your vision to life.</p>
-            <a href="#contact" class="btn" style="margin-top: 2rem;">Get Free Quote</a>
-        </div>
-    </section>
+<section id="services"><div class="wrap">
+<h2>Our services</h2>
+<div class="grid">
+<article class="card"><h3>Gypsum ceiling installation</h3><p>Modern flat ceilings, designer ceilings, LED lighting designs and commercial gypsum solutions.</p></article>
+<article class="card"><h3>Granite installation</h3><p>Granite worktops that give your kitchen a durable, elegant finish.</p></article>
+<article class="card"><h3>Professional painting</h3><p>Interior and exterior painting for homes, offices, hotels and businesses.</p></article>
+<article class="card"><h3>Interior decoration and renovation</h3><p>Office renovation, complete space transformation, colour consultation and modern finishing.</p></article>
+</div>
+</div></section>
 
-    <!-- Services Section -->
-    <section id="services">
-        <div class="section-header">
-            <h2>What We Offer</h2>
-            <h3>Our Services</h3>
-            <p style="color: var(--gray); margin-top: 1rem;">Comprehensive interior and construction solutions tailored to your vision. From concept to completion, we deliver excellence.</p>
-        </div>
-        
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">🎨</div>
-                <h4>Interior and Exterior Painting</h4>
-                <p>Premium quality paints and expert application for flawless finishes that last.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🏗️</div>
-                <h4>Gypsum & Ceiling</h4>
-                <p>Custom ceiling designs, bulkheads, and lighting integration for modern spaces.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🧱</div>
-                <h4>Tiling & Flooring</h4>
-                <p>Precision installation of tiles, hardwood, and laminate flooring solutions.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🚪</div>
-                <h4>Cabinetry & Woodwork</h4>
-                <p>Custom cabinets, wardrobes, and built-in storage solutions crafted to perfection.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">💡</div>
-                <h4>Lighting Design</h4>
-                <p>Strategic lighting plans to enhance ambiance and functionality of your space.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🏠</div>
-                <h4>Full Renovations</h4>
-                <p>Complete home and office transformations from demolition to final touches.</p>
-            </div>
-        </div>
-        
-        <div style="text-align: center; margin-top: 3rem;">
-            <p style="margin-bottom: 1rem;">Need a custom solution? We're here to help.</p>
-            <a href="#contact" class="btn">Request Custom Quote</a>
-        </div>
-    </section>
+<section id="projects"><div class="wrap">
+<h2>Design ideas</h2>
+<p class="lead">Styles to help you picture your own space.</p>
+<div class="grid">
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=70" alt="Living room interior"><figcaption><h3>Modern living room</h3><p>Gypsum ceiling design, lighting and premium wall finishing.</p></figcaption></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=70" alt="Modern finished interior"><figcaption><h3>Office renovation</h3><p>Professional office painting and interior transformation.</p></figcaption></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=70" alt="Luxury home interior"><figcaption><h3>Luxury interior</h3><p>Custom ceilings and modern decoration solutions.</p></figcaption></figure>
+</div>
+</div></section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="section-header">
-            <h2>Our Portfolio</h2>
-            <h3>Project Gallery</h3>
-            <p style="color: var(--gray); margin-top: 1rem;">Explore our portfolio of completed projects. Each image represents our commitment to quality and craftsmanship.</p>
-        </div>
-        
-        <div class="gallery">
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Modern Living Room">
-                <div class="gallery-overlay">
-                    <span>View Project</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Kitchen Design">
-                <div class="gallery-overlay">
-                    <span>View Project</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600" alt="Office Space">
-                <div class="gallery-overlay">
-                    <span>View Project</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=600" alt="Bedroom Interior">
-                <div class="gallery-overlay">
-                    <span>View Project</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600" alt="Dining Area">
-                <div class="gallery-overlay">
-                    <span>View Project</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=600" alt="Bathroom Design">
-                <div class="gallery-overlay">
-                    <span>View Project</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="gallery"><div class="wrap">
+<h2>Our recent work</h2>
+<p class="lead">Drag the slider to see a kitchen before and after granite installation.</p>
+<div class="ba" id="ba"><img src="images/before.jpg" alt="Kitchen before granite installation"><img class="after" src="images/after.jpg" alt="Kitchen after granite installation"><span>After</span><span>Before</span></div>
+<input id="baRange" type="range" min="0" max="100" value="50" aria-label="Reveal the after photo">
+<div class="grid">
+<figure><a class="shot" href="images/kitchen.jpg" target="_blank"><img loading="lazy" src="images/kitchen.jpg" alt="Granite kitchen worktops"></a><figcaption><h3>Granite kitchen worktops</h3><p>White cabinets with a dark granite top.</p></figcaption></figure>
+<figure><a class="shot" href="images/sink.jpg" target="_blank"><img loading="lazy" src="images/sink.jpg" alt="Sink and worktop"></a><figcaption><h3>Sink and worktop</h3><p>Granite fitted around a double sink.</p></figcaption></figure>
+<figure><a class="shot" href="images/fitting.jpg" target="_blank"><img loading="lazy" src="images/fitting.jpg" alt="Installation in progress"></a><figcaption><h3>Installation in progress</h3><p>Preparing the kitchen for new worktops.</p></figcaption></figure>
+<figure><a class="shot" href="images/roof.jpg" target="_blank"><img loading="lazy" src="images/roof.jpg" alt="Ceiling project in progress"></a><figcaption><h3>Ceiling project in progress</h3><p>Roof timbers ready for the new ceiling.</p></figcaption></figure>
+<figure><video controls muted playsinline preload="none" poster="images/fitting.jpg" src="images/granite.mp4"></video><figcaption><h3>Watch us at work</h3><p>Granite installation on site.</p></figcaption></figure>
+</div>
+</div></section>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="section-header">
-            <h2>About Us</h2>
-            <h3>Building Dreams Into Reality</h3>
-        </div>
-        
-        <div class="about-content">
-            <p>With over <strong>15 years of experience</strong>, Clean Interiors has been transforming homes and commercial spaces across the region. We believe every space has the potential to inspire.</p>
-            
-            <p>Our team of expert designers, craftsmen, and project managers work together to deliver exceptional results. From small repairs to complete renovations, we approach every project with the same dedication to excellence.</p>
-            
-            <p>What sets us apart is our commitment to <strong>minimalist elegance</strong> and <strong>thoughtful functionality</strong>. We embrace sustainable practices and source eco-friendly materials without compromising on style.</p>
-        </div>
-        
-        <div class="features">
-            <div class="feature">
-                <h4>Quality First</h4>
-                <p>We never compromise on quality. Every project receives our full attention to detail.</p>
-            </div>
-            <div class="feature">
-                <h4>Timely Delivery</h4>
-                <p>We respect your time and complete projects within agreed timelines.</p>
-            </div>
-            <div class="feature">
-                <h4>Transparent Pricing</h4>
-                <p>No hidden costs. Clear, upfront pricing for all our services.</p>
-            </div>
-            <div class="feature">
-                <h4>Expert Team</h4>
-                <p>Skilled professionals with years of experience in their craft.</p>
-            </div>
-        </div>
-    </section>
+<section id="pricing"><div class="wrap">
+<h2>Starting prices</h2>
+<p class="lead">Your final quotation depends on measurements, design and materials.</p>
+<table>
+<tr><th colspan="2">Gypsum ceiling</th></tr>
+<tr><td>Basic flat ceiling</td><td>KES 1,800 / m²</td></tr>
+<tr><td>Modern designer ceiling</td><td>KES 2,500 / m²</td></tr>
+<tr><td>Luxury ceiling</td><td>KES 3,500 / m²</td></tr>
+<tr><th colspan="2">Painting</th></tr>
+<tr><td>Standard painting</td><td>KES 300–450 / m²</td></tr>
+<tr><td>Premium finishing</td><td>KES 500–650 / m²</td></tr>
+<tr><th colspan="2">Site inspection</th></tr>
+<tr><td>Measurement and quotation visit (booking fee)</td><td>KES 2,000</td></tr>
+</table>
+</div></section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="section-header">
-            <h2>Get In Touch</h2>
-            <h3>Request a Free Quote</h3>
-            <p style="color: #ccc; margin-top: 1rem;">Tell us about your project and we'll get back to you within 24 hours with a detailed quote.</p>
-        </div>
-        
-        <div class="contact-container">
-            <div class="contact-info">
-                <div style="margin-bottom: 2rem;">
-                    <h4>Phone</h4>
-                    <p>+254 794-175-914</p>
-                    <p style="font-size: 0.9rem; color: #888;">Mon-Sat 8am-6pm</p>
-                </div>
-                
-                <div style="margin-bottom: 2rem;">
-                    <h4>Email</h4>
-                    <p>info@cleaninteriors.co.ke</p>
-                    <p style="font-size: 0.9rem; color: #888;">We reply within 24h</p>
-                </div>
-                
-                <div style="margin-bottom: 2rem;">
-                    <h4>Location</h4>
-                    <p>Nairobi, Kenya</p>
-                    <p style="font-size: 0.9rem; color: #888;">Serving all areas</p>
-                </div>
-                
-                <div>
-                    <h4>Working Hours</h4>
-                    <p>Mon - Sat: 8am - 6pm</p>
-                    <p>Sunday: Closed</p>
-                </div>
-            </div>
-            
-            <div>
-                <h4 style="color: var(--accent); margin-bottom: 1.5rem;">Why Choose Us?</h4>
-                <ul style="list-style: none; color: #ccc; line-height: 2;">
-                    <li>• Free, no-obligation quotes</li>
-                    <li>• Competitive pricing</li>
-                    <li>• Licensed & insured</li>
-                    <li>• Quality guaranteed</li>
-                    <li>• On-time completion</li>
-                </ul>
-            </div>
-            
-            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <input type="tel" placeholder="Phone Number">
-                <textarea rows="4" placeholder="Tell us about your project..." required></textarea>
-                <button type="submit" class="btn">Send Message</button>
-            </form>
-        </div>
-    </section>
+<section id="calculator"><div class="wrap grid">
+<div><h2>Instant ceiling estimate</h2><p class="lead">Enter the floor area of the room. For a rectangle, multiply length by width in metres.</p></div>
+<div class="card">
+<label>Ceiling area (m²)<input id="area" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 20"></label>
+<label>Ceiling type<select id="design"><option value="1800">Basic flat ceiling</option><option value="2500">Modern designer ceiling</option><option value="3500">Luxury ceiling</option></select></label>
+<output id="result" aria-live="polite">Enter an area to see a price</output>
+<a class="btn" href="#booking" id="useEstimate">Add to my request</a>
+</div>
+</div></section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials">
-        <div class="section-header">
-            <h2>Testimonials</h2>
-            <h3>What Our Clients Say</h3>
-            <p style="color: var(--gray); margin-top: 1rem;">Don't just take our word for it. Here's what our satisfied customers have to say about our services.</p>
-        </div>
-        
-        <div class="testimonials-grid">
-            <div class="testimonial">
-                <p>Clean Interiors transformed our office space completely. The team was professional, punctual, and delivered beyond our expectations. The attention to detail was remarkable!</p>
-                <div class="testimonial-author">Sarah Ochieng</div>
-                <div class="testimonial-role">Property Manager - Apartment Complex</div>
-            </div>
-            
-            <div class="testimonial">
-                <p>Exceptional attention to detail. Our home has never looked better. The painting and tiling work was flawless. Highly recommend their services to anyone!</p>
-                <div class="testimonial-author">Michael Njoroge</div>
-                <div class="testimonial-role">Restaurant Owner - Restaurant Fit-out</div>
-            </div>
-            
-            <div class="testimonial">
-                <p>From start to finish, the team was responsive and delivered beyond our expectations. They completed the project on time and within budget. Will definitely hire again!</p>
-                <div class="testimonial-author">James Kimani</div>
-                <div class="testimonial-role">Homeowner - Karen, Nairobi</div>
-            </div>
-            
-            <div class="testimonial">
-                <p>Quality workmanship and excellent customer service. The gypsum ceiling and lighting installation transformed our restaurant. Our customers love the new ambiance!</p>
-                <div class="testimonial-author">Grace Wanjiku</div>
-                <div class="testimonial-role">CEO - Tech Startup</div>
-            </div>
-            
-            <div class="testimonial">
-                <p>The cabinet installation in our kitchen was perfect. The craftsmen were skilled and professional. Everything was done exactly as we envisioned. Thank you!</p>
-                <div class="testimonial-author">David Omondi</div>
-                <div class="testimonial-role">Homeowner - Lavington</div>
-            </div>
-        </div>
-    </section>
+<section id="booking"><div class="wrap grid">
+<div><h2>Book your project</h2><p class="lead">Tell us what you need and send it by WhatsApp or email.</p></div>
+<form class="card" id="form" action="https://formsubmit.co/yusufkamidi1@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New quotation request from the website">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Full name<input name="name" autocomplete="name" required></label>
+<label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Service<select name="service" required><option value="">Select a service</option><option>Gypsum ceiling installation</option><option>Painting</option><option>Granite installation</option><option>Interior decoration</option><option>Office renovation</option></select></label>
+<label>Project location<input name="location" placeholder="e.g. Kilimani, Nairobi"></label>
+<label>Project details<textarea name="message" rows="4"></textarea></label>
+<div class="actions"><button class="btn" type="button" id="sendWa">Send on WhatsApp</button><button class="btn alt">Send by email</button></div>
+</form>
+</div></section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Clean Interiors & Construction. All rights reserved.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Nairobi, Kenya | info@cleaninteriors.co.ke | +254 798-468-849</p>
-    </footer>
+<section><div class="wrap">
+<h2>Client reviews</h2>
+<div class="grid">
+<figure class="card"><div aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Excellent gypsum ceiling finishing. The work completely changed my home.”</blockquote><figcaption>Residential client</figcaption></figure>
+<figure class="card"><div aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Professional team with quality painting and good communication.”</blockquote><figcaption>Office client</figcaption></figure>
+<figure class="card"><div aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Clean Interiors delivered a beautiful modern finish.”</blockquote><figcaption>Business client</figcaption></figure>
+</div>
+</div></section>
 
-    <script>
-        // Navbar scroll effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
-
+<section id="contact"><div class="wrap">
+<h2>Let’s transform your space</h2>
+<p class="lead">Phone: <a href="tel:+254798468849">+254 798 468 849</a><br>Email: <a href="mailto:yusufkamidi1@gmail.com">yusufkamidi1@gmail.com</a><br>Dagoretti Corner, Nairobi<br>Serving clients in Kenya</p>
+<a class="btn" href="tel:+254798468849">Call now</a>
+</div></section>
+</main>
+<footer><div class="wrap">
+<h3>Clean Interiors and Decorations</h3>
+<p>Creating beautiful spaces across Kenya</p>
+<div class="actions" id="socials" style="margin:18px 0"></div>
+<p>© 2026 Clean Interiors and Decorations. All rights reserved.</p>
+</div></footer>
+<a class="wa" href="https://wa.me/254798468849" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+const $=id=>document.getElementById(id), menu=$("menu"), btn=$("menuBtn"), form=$("form");
+function setMenu(open){menu.classList.toggle("open",open);btn.setAttribute("aria-expanded",open)}
+btn.onclick=()=>setMenu(!menu.classList.contains("open"));
+menu.onclick=e=>{if(e.target.closest("a"))setMenu(false)};
+let estimate="";
+function calculate(){
+ const area=Number($("area").value), d=$("design");
+ if(!(area>0)){estimate="";$("result").textContent="Enter an area to see a price";return}
+ const total="KES "+Math.round(area*d.value).toLocaleString("en-KE");
+ estimate=d.options[d.selectedIndex].text+", "+area+" m², estimated "+total;
+ $("result").textContent="From about "+total;
+}
+$("area").oninput=$("design").onchange=calculate;
+$("useEstimate").onclick=()=>{
+ if(!estimate)return;
+ form.elements.service.value="Gypsum ceiling installation";
+ form.elements.message.value=estimate;
+};
+$("sendWa").onclick=()=>{
+ if(!form.reportValidity())return;
+ const f=form.elements;
+ const text=["Hello Clean Interiors and Decorations. I would like a quotation.",
+ "Name: "+f.name.value,"Phone: "+f.phone.value,"Service: "+f.service.value,
+ "Location: "+f.location.value,"Details: "+f.message.value].join("\n");
+ window.open("https://wa.me/254798468849?text="+encodeURIComponent(text),"_blank","noopener");
+};
+</script>
+<button class="btn chatbtn" id="chatBtn" type="button" aria-expanded="false" hidden>Ask our AI</button>
+<div class="chat card" id="chat" hidden>
+<p><strong>AI assistant</strong><br><small>Answers may be wrong. Confirm quotes with us.</small></p>
+<div id="log" aria-live="polite"></div>
+<form id="chatForm"><input id="q" aria-label="Your question" placeholder="Ask a question" maxlength="500" required><button class="btn">Send</button></form>
+</div>
+<script>
+const CHAT_URL=""; // paste your Worker address here to switch chat on
+(()=>{
+const g=id=>document.getElementById(id), history=[];
+if(!CHAT_URL)return;
+g("chatBtn").hidden=false;
+g("chatBtn").onclick=()=>{const c=g("chat");c.hidden=!c.hidden;g("chatBtn").setAttribute("aria-expanded",!c.hidden)};
+function add(who,text){const p=document.createElement("p");p.textContent=who+": "+text;g("log").append(p);g("log").scrollTop=g("log").scrollHeight}
+g("chatForm").onsubmit=async e=>{
+ e.preventDefault();
+ const text=g("q").value.trim(), send=e.target.querySelector("button");
+ if(!text||send.disabled)return;
+ add("You",text);history.push({role:"user",content:text});g("q").value="";send.disabled=true;
+ try{
+  const r=await fetch(CHAT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
+  const d=await r.json();add("Assistant",d.reply);
+  if(r.ok)history.push({role:"assistant",content:d.reply});else history.pop();
+ }catch{history.pop();add("Assistant","Chat is unavailable. Please use WhatsApp.")}
+ send.disabled=false;
+};
+})();
+</script>
+<script>
+// Paste each full profile address between the quotes, starting with https://
+// Empty ones stay hidden.
+const SOCIALS={Facebook:"",Instagram:"",TikTok:"",YouTube:"",X:"",LinkedIn:""};
+for(const [name,url] of Object.entries(SOCIALS)){
+ if(!url)continue;
+ const a=Object.assign(document.createElement("a"),{href:url,textContent:name,target:"_blank",rel:"noopener",className:"btn alt"});
+ document.getElementById("socials").append(a);
+}
+</script>
+<script>
+document.getElementById("baRange").oninput=e=>{document.querySelector(".ba .after").style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`};
+</script>
 </body>
 </html>
