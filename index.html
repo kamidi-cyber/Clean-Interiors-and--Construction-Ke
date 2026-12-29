@@ -57,6 +57,11 @@ output{display:block;font-size:1.5rem;font-weight:700;color:var(--accent);margin
 blockquote{margin:8px 0}
 .shot{display:grid;place-items:center;position:relative;aspect-ratio:4/3;overflow:hidden;border:1px dashed var(--line);border-radius:12px;color:var(--muted);margin-bottom:14px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;aspect-ratio:auto}
+.chatbtn{position:fixed;right:16px;bottom:80px;z-index:11}
+.chat{position:fixed;right:16px;bottom:140px;z-index:12;width:min(340px,100% - 32px)}
+.chat[hidden],.chatbtn[hidden]{display:none}
+#log{max-height:35vh;overflow:auto}
+#chatForm{display:flex;gap:8px;align-items:end}
 footer{background:var(--night);color:#fff;padding:48px 0;text-align:center}
 .wa{position:fixed;right:16px;bottom:16px;z-index:10;background:#25d366;color:#08240f;padding:12px 22px;border-radius:40px;font-weight:700;text-decoration:none}
 @media(max-width:820px){
@@ -194,6 +199,7 @@ td:last-child{white-space:normal}
 <footer><div class="wrap">
 <h3>Clean Interiors and Decorations</h3>
 <p>Creating beautiful spaces across Kenya</p>
+<div class="actions" id="socials" style="margin:18px 0"></div>
 <p>© 2026 Clean Interiors and Decorations. All rights reserved.</p>
 </div></footer>
 <a class="wa" href="https://wa.me/254798468849" target="_blank" rel="noopener">WhatsApp</a>
@@ -225,5 +231,82 @@ $("sendWa").onclick=()=>{
  window.open("https://wa.me/254798468849?text="+encodeURIComponent(text),"_blank","noopener");
 };
 </script>
+<button class="btn chatbtn" id="chatBtn" type="button" aria-expanded="false" hidden>Ask our AI</button>
+<div class="chat card" id="chat" hidden>
+<p><strong>AI assistant</strong><br><small>Answers may be wrong. Confirm quotes with us.</small></p>
+<div id="log" aria-live="polite"></div>
+<form id="chatForm"><input id="q" aria-label="Your question" placeholder="Ask a question" maxlength="500" required><button class="btn">Send</button></form>
+</div>
+<script>
+const CHAT_URL=""; // paste your Worker address here to switch chat on
+(()=>{
+const g=id=>document.getElementById(id), history=[];
+if(!CHAT_URL)return;
+g("chatBtn").hidden=false;
+g("chatBtn").onclick=()=>{const c=g("chat");c.hidden=!c.hidden;g("chatBtn").setAttribute("aria-expanded",!c.hidden)};
+function add(who,text){const p=document.createElement("p");p.textContent=who+": "+text;g("log").append(p);g("log").scrollTop=g("log").scrollHeight}
+g("chatForm").onsubmit=async e=>{
+ e.preventDefault();
+ const text=g("q").value.trim(), send=e.target.querySelector("button");
+ if(!text||send.disabled)return;
+ add("You",text);history.push({role:"user",content:text});g("q").value="";send.disabled=true;
+ try{
+  const r=await fetch(CHAT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
+  const d=await r.json();add("Assistant",d.reply);
+  if(r.ok)history.push({role:"assistant",content:d.reply});else history.pop();
+ }catch{history.pop();add("Assistant","Chat is unavailable. Please use WhatsApp.")}
+ send.disabled=false;
+};
+})();
+</script>
+<script>
+// Paste each full profile address between the quotes, starting with https://
+// Empty ones stay hidden.
+const SOCIALS={Facebook:"",Instagram:"",TikTok:"",YouTube:"",X:"",LinkedIn:""};
+for(const [name,url] of Object.entries(SOCIALS)){
+ if(!url)continue;
+ const a=Object.assign(document.createElement("a"),{href:url,textContent:name,target:"_blank",rel:"noopener",className:"btn alt"});
+ document.getElementById("socials").append(a);
+}
+</script>
 </body>
 </html>
+
+// Cloudflare Worker. Settings > Variables: ANTHROPIC_API_KEY (secret), SITE_URL (e.g. https://yoursite.co.ke)
+export default {
+  async fetch(request, env) {
+    const site = new URL(env.SITE_URL);
+    const cors = { "Access-Control-Allow-Origin": site.origin, "Access-Control-Allow-Headers": "Content-Type" };
+    const reply = (text, status = 200) => Response.json({ reply: text }, { status, headers: cors });
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+    if (request.method !== "POST" || request.headers.get("Origin") !== site.origin) return reply("Not allowed", 403);
+    try {
+      const { messages } = await request.json();
+      const clean = messages.slice(-7).map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content).slice(0, 800) }));
+      while (clean.length && clean[0].role !== "user") clean.shift();
+      // Read the live website, so price and service changes reach the chat automatically (cached 5 minutes)
+      const page = await fetch(site.href, { cf: { cacheTtl: 300 } });
+      if (!page.ok) throw new Error("site unavailable");
+      const info = (await page.text())
+        .replace(/<(script|style|form)[\s\S]*?<\/\1>/gi, " ")
+        .replace(/<section[^>]*>(?:(?!<\/section>)[\s\S])*?Client reviews[\s\S]*?<\/section>/i, " ")
+        .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 12000);
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify({
+          model: "claude-haiku-5-5",
+          max_tokens: 400,
+          system: "You are the website assistant for Clean Interiors and Decorations. Reply briefly in plain text, in the visitor's language. Use only the website text below for prices, services and company facts. Never invent discounts, dates or guarantees. If unsure, or for a firm quote, direct the visitor to WhatsApp or phone +254 798 468 849.\n\nWEBSITE TEXT:\n" + info,
+          messages: clean
+        })
+      });
+      if (!res.ok) throw new Error("API " + res.status);
+      const data = await res.json();
+      return reply(data.content.filter(b => b.type === "text").map(b => b.text).join("") || "Please WhatsApp us on +254 798 468 849.");
+    } catch (e) {
+      console.error(e);
+      return reply("Chat is unavailable. Please WhatsApp us on +254 798 468 849.", 502);
+    }
+  }
+};
